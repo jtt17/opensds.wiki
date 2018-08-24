@@ -50,6 +50,7 @@
 * For testing purposes you can deploy OpenSDS refering to [OpenSDS Cluster Installation through Ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible).
 
 ## Testing steps ##
+
 * Create three basic pods of k8s
         ```
 	git clone -b development https://github.com/opensds/nbp.git
