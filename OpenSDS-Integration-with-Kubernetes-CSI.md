@@ -5,7 +5,7 @@
 
 	```
 	root@proxy:~# cat /etc/issue
-	Ubuntu 16.04.2 LTS \n \l
+	Ubuntu 16.04.3 LTS \n \l
 	```
 
 ### docker
@@ -14,31 +14,34 @@
 	```
 	root@proxy:~# docker version
 	Client:
-	 Version:      1.12.6
-	 API version:  1.24
-	 Go version:   go1.6.2
-	 Git commit:   78d1802
-	 Built:        Tue Jan 31 23:35:14 2017
+	 Version:      18.03.1-ce
+	 API version:  1.37
+	 Go version:   go1.9.5
+	 Git commit:   9ee9f40
+	 Built:        Thu Apr 26 07:17:20 2018
 	 OS/Arch:      linux/amd64
+         Experimental: false
+         Orchestrator: swarm
 	
 	Server:
-	 Version:      1.12.6
-	 API version:  1.24
-	 Go version:   go1.6.2
-	 Git commit:   78d1802
-	 Built:        Tue Jan 31 23:35:14 2017
+	 Version:      18.03.1-ce
+	 API version:  1.37 (mininum version 1.12)
+	 Go version:   go1.9.5
+	 Git commit:   9ee9f40
+	 Built:        Thu Apr 26 07:15:30 2018
 	 OS/Arch:      linux/amd64
+         Experimental: false
 	```
 
 ### [kubernetes](https://github.com/kubernetes/kubernetes) local cluster
-* You can startup `v1.10.0` k8s local cluster by executing commands blow:
+* You can startup k8s `v1.11.0` (or other version) local cluster by executing commands blow:
 
 	```
 	cd $HOME
 	git clone https://github.com/kubernetes/kubernetes.git
 	cd $HOME/kubernetes
-	git checkout v1.10.0
-	make
+	git checkout v1.11.0
+	make                   //this step maybe unnecessary ,you can run the below command to run k8s apiserver
 	echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
 	ALLOW_PRIVILEGED=true FEATURE_GATES=CSIPersistentVolume=true,MountPropagation=true RUNTIME_CONFIG="storage.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh
 	```
@@ -47,6 +50,12 @@
 * For testing purposes you can deploy OpenSDS refering to [OpenSDS Cluster Installation through Ansible](https://github.com/opensds/opensds/wiki/OpenSDS-Cluster-Installation-through-Ansible).
 
 ## Testing steps ##
+* Create three basic pods of k8s
+        ```
+	git clone -b development https://github.com/opensds/nbp.git
+        cd ./nbp/csi/server/deploy
+        kubectl create -f kubernetes/
+	```
 
 * Change the workplace
 
