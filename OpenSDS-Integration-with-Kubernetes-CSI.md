@@ -20,8 +20,8 @@
 	 Git commit:   9ee9f40
 	 Built:        Thu Apr 26 07:17:20 2018
 	 OS/Arch:      linux/amd64
-         Experimental: false
-         Orchestrator: swarm
+	 Experimental: false
+	 Orchestrator: swarm
 	
 	Server:
 	 Version:      18.03.1-ce
@@ -30,7 +30,7 @@
 	 Git commit:   9ee9f40
 	 Built:        Thu Apr 26 07:15:30 2018
 	 OS/Arch:      linux/amd64
-         Experimental: false
+	 Experimental: false
 	```
 
 ### [kubernetes](https://github.com/kubernetes/kubernetes) local cluster
@@ -41,7 +41,7 @@
 	git clone https://github.com/kubernetes/kubernetes.git
 	cd $HOME/kubernetes
 	git checkout v1.11.0
-	make                   //this step maybe unnecessary ,you can run the below command to run k8s apiserver
+	make   //this step maybe failed if your memory is small,you can also run the below command to run k8s apiserver
 	echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
 	ALLOW_PRIVILEGED=true FEATURE_GATES=CSIPersistentVolume=true,MountPropagation=true RUNTIME_CONFIG="storage.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh
 	```
