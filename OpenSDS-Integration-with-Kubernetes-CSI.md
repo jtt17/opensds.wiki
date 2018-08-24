@@ -41,7 +41,7 @@
 	git clone https://github.com/kubernetes/kubernetes.git
 	cd $HOME/kubernetes
 	git checkout v1.11.0
-	make   //this step maybe failed if your memory is small,you can also run the below command to run k8s apiserver
+	make   //this step maybe failed if your memory is small,you can also run the command below to run k8s apiserver
 	echo alias kubectl='$HOME/kubernetes/cluster/kubectl.sh' >> /etc/profile
 	ALLOW_PRIVILEGED=true FEATURE_GATES=CSIPersistentVolume=true,MountPropagation=true RUNTIME_CONFIG="storage.k8s.io/v1alpha1=true" LOG_LEVEL=5 hack/local-up-cluster.sh
 	```
