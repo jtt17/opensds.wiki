@@ -53,11 +53,11 @@
 
 * Create three basic pods of k8s
 
-```
-git clone -b development https://github.com/opensds/nbp.git
-cd ./nbp/csi/server/deploy
-kubectl create -f kubernetes/
-```
+	```
+	git clone -b development https://github.com/opensds/nbp.git
+	cd ./nbp/csi/server/deploy
+	kubectl create -f kubernetes/
+	```
 
 * Change the workplace
 
